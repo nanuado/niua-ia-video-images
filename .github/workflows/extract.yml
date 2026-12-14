@@ -1,0 +1,38 @@
+name: Extract repository content
+on:
+  push:
+    paths:
+      - ".github/workflows/extract.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract uploaded archive
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/extracted
+          unzip -o niua-ia-video-images-repo.zip -d /tmp/extracted
+          rm -rf /tmp/extracted/__MACOSX
+          find /tmp/extracted -name .DS_Store -delete
+          shopt -s dotglob nullglob
+          entries=(/tmp/extracted/*)
+          src=/tmp/extracted
+          if [ "${#entries[@]}" -eq 1 ] && [ -d "${entries[0]}" ]; then
+            src="${entries[0]}"
+          fi
+          cp -a "$src"/. .
+          rm -f niua-ia-video-images-repo.zip
+          rm -f .github/workflows/extract.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          find . -path ./.git -prune -o -type f -print | sort
+      - name: Commit extracted content
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Niua IA vidéos et images + skills"
+          git push
