@@ -1,0 +1,29 @@
+name: drive_cleanup_inventory_first
+title: Clean up a cloud drive from an inventory first
+description: Clean, sort and rename cloud drive files from a counted inventory that protects personal files and proves what was renamed, moved or trashed.
+category: Work and knowledge
+include_in_prompt: true
+amends:
+  skill: knowledge_organization
+  reviewed_revision: 3bcdb44254c960facef60b2ad3950969c295dd65485d4b2acfe92f8c4a9fb886
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a273eb-8adb-783b-92ff-75aae95f6436
+  - message:01a273eb-ad39-771e-85b1-49bc9d617886
+  - message:01a27403-0afd-7716-b36a-ee0c95c06170
+  - message:assistant-msg-01a27403-372b-7e8a-a5dc-1b46e253202b
+  - message:01a27403-4a96-7df5-a445-8d0c18ab9a23
+  - message:01a27403-8a7a-725c-ae04-2e8dfe8c0bae
+  - message:01a27404-3612-7a56-8283-5aa3afecb259
+  - message:01a2741a-371c-7a50-a002-760c5bb34ef9
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: During the window, every cloud drive cleanup starts from a counted inventory split into protected, rename or move, and proven useless trash groups, removals go only to recoverable trash, credential documents are moved without being opened, and the report proves renamed, moved, trashed and protected intact counts per account, with no user correction asking whether files were deleted. If no such cleanup occurs, the result is inconclusive rather than a success.
+    window_days: 14
+  needs_review: false
+  rationale: In one night the user repeatedly asked whether drive files and photos had been deleted and narrowed the cleanup to useless files only, renaming folders and removing empty folders (message:01a273eb-8adb-783b-92ff-75aae95f6436, message:01a273eb-ad39-771e-85b1-49bc9d617886, message:01a27403-0afd-7716-b36a-ee0c95c06170, message:01a27403-4a96-7df5-a445-8d0c18ab9a23), while the reply reassured that nothing was deleted and everything was verified seconds later with no inventory or counts shown (message:assistant-msg-01a27403-372b-7e8a-a5dc-1b46e253202b). The same session added sorting photos of the same face into one folder (message:01a27403-8a7a-725c-ae04-2e8dfe8c0bae), removing empty folders on each drive account (message:01a27404-3612-7a56-8283-5aa3afecb259), and an explicit correction that a passphrase document was to be moved into a folder, not touched (message:01a2741a-371c-7a50-a002-760c5bb34ef9). The base knowledge_organization skill covers finding and organizing notes and only says to keep moving, copying, trashing and permanent deletion distinct, with no inventory, protected class, move without opening rule or count based proof, so this amendment adds only that cleanup sequence. The other managed skills remain inside their measurement windows and cover account connection pacing, generated video samples, scheduled email queues and visual preflight, none of which covers drive cleanup.
+  review_after: 2026-12-28T17:54:00.000000+00:00
+  reviewed_at: 2026-12-14T17:54:00.000000+00:00
+  run_id: skill_improvement_2026-12-14_drive_cleanup

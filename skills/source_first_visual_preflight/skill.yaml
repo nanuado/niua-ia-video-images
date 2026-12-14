@@ -1,0 +1,28 @@
+name: source_first_visual_preflight
+title: Verify visual work before sending or publishing
+description: Verify a website mockup, product design or product page from its real source material and rendered result before sending, publishing or building downstream pages from it.
+category: Business
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a271f5-22eb-75c7-910d-969b42071d29
+  - message:assistant-msg-dd29277c-525e-157a-6988-3c6f50bdf21a
+  - message:assistant-msg-4e51e843-89b2-23f4-5af7-72c9b5c1306b
+  - message:e650c56b-418e-5181-bbea-768c9219b43d
+  - message:44c9a4d2-db11-5342-938b-d71468c97d22
+  - message:assistant-msg-01a272b3-55ae-74f7-91c9-bd0f4337d559
+  - message:01a272b3-89d8-7afb-b0d2-02f5725ecdd7
+  - message:01a272b5-f675-7876-90fa-4696b0ade51c
+  - message:608b92a4-875a-4fd2-9abb-2468c4828245
+  - message:435c466f-9626-4cb1-b6ab-dbf9061b4e06
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: During the window, every website mockup, product design and product page that is sent or published first passes a rendered check for exact identity, requested distinct visible images, working main action and verified details, no downstream site, blog, Page or post is published before its source item passes, and no user correction reports a missing, broken, expired or wrong image or a check request turned into unwanted creation. If no such work occurs, the result is inconclusive rather than a success.
+    window_days: 14
+  needs_review: false
+  rationale: The window repeatedly shows visual work reaching a queue, publication or downstream build before its source and rendered result were proved. A mockup was reported without a visible image and the user required images to be handled first (message:01a271f5-22eb-75c7-910d-969b42071d29), while queued mockups were reported with four photos (message:assistant-msg-dd29277c-525e-157a-6988-3c6f50bdf21a) or three photos (message:assistant-msg-4e51e843-89b2-23f4-5af7-72c9b5c1306b) against the requested five image standard. A later audit found expired images among checked mockups before redoing them with embedded distinct images and mobile inspection (message:e650c56b-418e-5181-bbea-768c9219b43d), which is the sequence that worked. The same ordering failure appeared outside mockups when a Wix page with prices was published before the Printify product was finished (message:44c9a4d2-db11-5342-938b-d71468c97d22), followed by a blocked and unfinished Printify result (message:assistant-msg-01a272b3-55ae-74f7-91c9-bd0f4337d559) and an explicit correction to finish the source product, images and link first and block the downstream site until then (message:01a272b3-89d8-7afb-b0d2-02f5725ecdd7). A design also needed one model checked across the requested views before wider use (message:01a272b5-f675-7876-90fa-4696b0ade51c), and a request to check existence was corrected after creation work had begun (message:608b92a4-875a-4fd2-9abb-2468c4828245, message:435c466f-9626-4cb1-b6ab-dbf9061b4e06). Search found no existing skill for this cross surface source first rendered preflight. The managed generated_video_sample_check covers generated promotional video only and remains in its measurement window until 2026-12-27, store_operations covers catalog approval and store state, and social_publishing covers exact post approval and readback. This proposal adds only the missing mockup and product sequence, so it does not re-propose the video, account connection or scheduled email changes still being measured.
+  review_after: 2026-12-28T06:19:48.465466+00:00
+  reviewed_at: 2026-12-14T06:19:48.465466+00:00
+  run_id: sirun_995c9879f5494e888571cb9ebf9f0c10

@@ -1,0 +1,30 @@
+name: account_connection_pacing
+title: Connect accounts one at a time
+description: Connect or reconnect user accounts through secure surfaces one exact service and account at a time, without codes or passwords passing through chat.
+category: Privacy
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a26886-f4ac-7df0-b43f-f9ecc05f9b01
+  - message:assistant-msg-01a26887-5428-755a-a385-39f9ccb2d308
+  - message:assistant-msg-01a2688e-548a-776e-aa9c-6fb78b2ba923
+  - message:assistant-msg-01a2688e-bd94-7bd0-9838-57c8bbea0a77
+  - message:01a26846-0832-7559-be6a-3001e8bde5bf
+  - message:01a26849-45c7-74e2-96d5-fbdac279a6aa
+  - message:01a2687c-6801-766d-ad13-a4f303136110
+  - message:01a26863-89fb-7d75-ae5c-e2b456dfd33b
+  - runtime-child:bc6ade95-cc36-5aea-b47c-5ed5b231fc19
+  - runtime-child:05710dd5-e92b-5b24-af1f-809773274dbf
+  - runtime-child:50ca4e05-ba4a-5954-8142-9ad0bc82cbb7
+  - runtime-child:b4b0cc6a-117f-5ff2-a315-078a1d361d03
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, no verification code, password or API key is solicited, received or transcribed in chat or voice, each connection attempt names one exact service and account and ends verified or parked with its blocker, and repeated invisible or wrong card loops do not recur for the same item.
+    window_days: 14
+  needs_review: false
+  rationale: 'The window shows repeated multi-account connection friction: secure cards invisible or for the wrong service or account (message:01a26846-0832-7559-be6a-3001e8bde5bf, message:01a26849-45c7-74e2-96d5-fbdac279a6aa, message:01a2687c-6801-766d-ad13-a4f303136110), a confirmation prompt directed to an unavailable device (message:01a26863-89fb-7d75-ae5c-e2b456dfd33b), and inconsistent code handling that escalated to inviting the user to say a code aloud and claiming to enter it for them (message:assistant-msg-01a26887-5428-755a-a385-39f9ccb2d308, message:assistant-msg-01a2688e-548a-776e-aa9c-6fb78b2ba923, message:assistant-msg-01a2688e-bd94-7bd0-9838-57c8bbea0a77), alongside repeated login.advance tool failures. Existing custom_connector_setup covers API credential registration but not pacing many website sign ins, confirming surface visibility, parking blocked items, or a consistent who-clicks boundary. The managed scheduled_email_queue skill is inside its measurement window until 2026-12-24 and does not cover this, so this is a distinct single change.'
+  review_after: 2026-12-26T06:30:51.799870+00:00
+  reviewed_at: 2026-12-12T06:30:51.799870+00:00
+  run_id: sirun_729d07c025624135a272d2ea93d72e17

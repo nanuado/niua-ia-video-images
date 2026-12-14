@@ -1,0 +1,26 @@
+name: scheduled_email_queue
+title: Run a scheduled email queue safely
+description: Run a scheduled batch email queue without duplicate sends or repeated block notices when recurring outreach uses a file queue.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 093ff740-e45d-40cd-b263-c83dab21677e
+  - 2245572d-fcab-4ba9-9983-cd09a3ac34b8
+  - 92c3ccf8-8dd8-4981-aa3d-b04890953520
+  - 01a25e73-05be-73aa-aab8-c5b58ffb1d5f
+  - 01a25e60-b61c-72ba-b55d-848c46c0ef66
+  - 01a25dc5-1215-7df0-b4e9-1f1e209efa8e
+  - assistant-msg-01a25c7b-73f5
+  - envoi-emails-10-minutes
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Scheduled email batch runs show no duplicate sends and no queue rebuilt from the sent journal, and repeated quota blocks produce at most one user notice per state change while partial progress is recorded in the journal.
+    window_days: 14
+  needs_review: false
+  rationale: The evidence gate recorded 22 new failed cron runs and a moved delegated failure cursor, dominated by envoi-emails-10-minutes runs failing with work not finished, gmail not connected, or no browser free, for example run 093ff740-e45d-40cd-b263-c83dab21677e, run 2245572d-fcab-4ba9-9983-cd09a3ac34b8 and run 92c3ccf8-8dd8-4981-aa3d-b04890953520. The handoff records about 40 repeated Gmail blocked notices across 10 hours and a tarifs queue bug where the file held only 88 already sent entries, the journal rather than the pending queue, later rebuilt to 116 remaining with a sent check to avoid duplicates (assistant-msg-01a25c7b-73f5). The customer_outreach skill and the Gmail connector already cover single sends, checking Sent before retry, and stopping on a rate limit, but neither teaches separating a pending queue from a sent journal, rebuilding pending as total minus sent, or suppressing repeated identical block notices in a scheduled batch. This new skill fills that narrow gap without changing consent, approval, or connector rules, and it is distinct from the existing skills found by search.
+  review_after: 2026-12-24T05:36:37.650271+00:00
+  reviewed_at: 2026-12-10T05:36:37.650271+00:00
+  run_id: sirun_c6f95bf6c78a4511b3665290fa63d94c

@@ -1,0 +1,31 @@
+name: generated_video_sample_check
+title: Check a generated video sample before publishing a batch
+description: Verify one generated promotional video for audible speech, format and narration sync with the user before generating or publishing the rest of a batch.
+category: Media
+include_in_prompt: true
+amends:
+  skill: social_publishing
+  reviewed_revision: 402987ca7d0be1b2dda784307ed8840883236c6039ed1eef283fa2cb9b404cb7
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:01a26d6f-24b4-7c8c-a498-b77cd90458dd
+  - message:01a26d71-0d86-7a50-ac94-9fca3d8a4eaf
+  - message:01a26d78-61d6-78a7-abe2-a1ead2b2b829
+  - message:8d0157cd-980e-59ca-b576-0cf7b26cc450
+  - message:01a26d7d-10f9-7c07-9381-989a15f7a2f4
+  - message:01a26d7d-b621-707c-921a-a1f8bf1d847f
+  - assistant-msg-01a26d9a-732f-7b66-b375-09e0dd95cfe7
+  - assistant-msg-5ea427c4-9034-4cc5-af04-a4b51630de25
+  - message:f6eae409-cbd7-4998-8f3f-1e4bbbb8b5ed
+  - message:16a23f29-47cd-4d6b-9771-ffec4194a3aa
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: In the window, every multi video promotional batch starts with one unpublished sample the user confirms as audible and correctly formatted before the rest are generated or published, and no batch is published then deleted or regenerated for missing sound or wrong format.
+    window_days: 14
+  needs_review: false
+  rationale: Client promotional videos were published in a batch and then reported soundless (message:01a26d6f-24b4-7c8c-a498-b77cd90458dd), prompting a one minute regeneration order with narration synced to the shown offer and price (message:01a26d71-0d86-7a50-ac94-9fca3d8a4eaf). The user explicitly asked to check sound first and try one before generating the rest (message:01a26d78-61d6-78a7-abe2-a1ead2b2b829), yet a test claimed audible from file volume (message:8d0157cd-980e-59ca-b576-0cf7b26cc450) was still reported soundless by the user (message:01a26d7d-10f9-7c07-9381-989a15f7a2f4), deletions were partial (assistant-msg-01a26d9a-732f-7b66-b375-09e0dd95cfe7), and a later video was again too small instead of full screen mobile (message:f6eae409-cbd7-4998-8f3f-1e4bbbb8b5ed), with the user repeating to do one first (message:16a23f29-47cd-4d6b-9771-ffec4194a3aa). The sequence that worked was prepare one sample, let the user listen and approve, then publish (assistant-msg-5ea427c4-9034-4cc5-af04-a4b51630de25). The base social_publishing skill requires approval of exact media and readback after publication, but does not teach sample first batching or that metadata is not proof of audible speech, so this narrow amendment adds only that correction. The two managed skills account_connection_pacing and scheduled_email_queue are still inside their measurement windows, so neither is re-proposed here despite related connection and email failures in the window.
+  review_after: 2026-12-27T06:25:25.088579+00:00
+  reviewed_at: 2026-12-13T06:25:25.088579+00:00
+  run_id: sirun_ed4816bde42a45c994b7a27eb8cccb4a
